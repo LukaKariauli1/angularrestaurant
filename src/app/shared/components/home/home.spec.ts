@@ -31,7 +31,7 @@ describe('Home', () => {
     );
     expect(
       fixture.nativeElement.querySelector('.account-prompt a[href="/auth/login"]')?.textContent,
-    ).toBe('Log in');
+    ).toBe('Sign in');
     expect(fixture.nativeElement.querySelector('.restaurant-gallery')).toBeNull();
     expect(fixture.nativeElement.querySelector('.menu-section')).toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('Explore the menu');
