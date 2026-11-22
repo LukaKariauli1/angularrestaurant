@@ -1,0 +1,131 @@
+<section class="product-management" aria-labelledby="product-management-title">
+  <h2 id="product-management-title">Manage products</h2>
+  @if (categories.isLoading()) {
+    <p>Loading categories...</p>
+  } @else if (categories.error()) {
+    <p class="management-error" role="alert">Unable to load product categories.</p>
+  }
+  <form [formGroup]="form" (ngSubmit)="saveProduct()" novalidate>
+    <div class="management-field">
+      <label for="product-name">Name</label>
+      <input id="product-name" formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <p class="management-error">Enter a name of 100 characters or fewer.</p>
+      }
+    </div>
+    <div class="management-field">
+      <label for="product-description">Description</label>
+      <textarea id="product-description" formControlName="description" rows="2"></textarea>
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <p class="management-error">Enter a description of 1,000 characters or fewer.</p>
+      }
+    </div>
+    <div class="management-grid">
+      <div class="management-field">
+        <label for="product-price">Price (USD)</label>
+        <input
+          id="product-price"
+          type="number"
+          formControlName="price"
+          min="0.01"
+          step="0.01"
+          [attr.aria-invalid]="form.controls.price.touched && form.controls.price.invalid"
+        />
+        @if (form.controls.price.touched && form.controls.price.invalid) {
+          <p class="management-error">Enter a price greater than zero.</p>
+        }
+      </div>
+      <div class="management-field">
+        <label for="product-category">Category</label>
+        <select
+          id="product-category"
+          formControlName="categoryId"
+          [attr.aria-invalid]="form.controls.categoryId.touched && form.controls.categoryId.invalid"
+        >
+          <option [ngValue]="null">Select a category</option>
+          @for (category of categoryList(); track category.id) {
+            <option [ngValue]="category.id">{{ category.name }}</option>
+          }
+        </select>
+        @if (form.controls.categoryId.touched && form.controls.categoryId.invalid) {
+          <p class="management-error">Select a category.</p>
+        }
+      </div>
+      <div class="management-field">
+        <label for="product-spiciness">Spiciness</label>
+        <input id="product-spiciness" type="number" formControlName="spiciness" min="0" step="1" />
+      </div>
+      <label class="vegetarian-field">
+        <input type="checkbox" formControlName="vegetarian" />
+        Vegetarian
+      </label>
+    </div>
+    <div class="management-field">
+      <label for="product-image">Image URL</label>
+      <input id="product-image" type="url" formControlName="image" />
+    </div>
+    <div class="management-field">
+      <label for="product-method">Preparation method</label>
+      <textarea id="product-method" formControlName="method" rows="2"></textarea>
+    </div>
+    <div class="management-field">
+      <label for="product-ingredients">Ingredients (comma-separated)</label>
+      <input id="product-ingredients" formControlName="ingredients" />
+    </div>
+
+    @if (error()) {
+      <p class="management-error" role="alert">{{ error() }}</p>
+    }
+    @if (message()) {
+      <p class="management-message" role="status">{{ message() }}</p>
+    }
+    <div class="management-actions">
+      <button
+        class="management-primary"
+        type="submit"
+        [disabled]="isSaving() || isLoadingDetails()"
+      >
+        @if (isSaving()) {
+          Saving...
+        } @else if (editingProductId() !== null) {
+          Save changes
+        } @else {
+          Add product
+        }
+      </button>
+      @if (editingProductId() !== null) {
+        <button type="button" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <h3>Products</h3>
+  @if (products.isLoading()) {
+    <p>Loading products...</p>
+  } @else if (products.error()) {
+    <p class="management-error" role="alert">Unable to load products.</p>
+  } @else {
+    <ul class="managed-products">
+      @for (product of productList(); track product.id) {
+        <li>
+          <div class="managed-product-details">
+            <strong>{{ product.name ?? 'Menu item' }}</strong>
+            <span>{{ product.price | currency: 'USD' }}</span>
+          </div>
+          <div class="management-actions">
+            <button type="button" (click)="editProduct(product)">Edit</button>
+            <button
+              type="button"
+              [disabled]="deletingProductId() === product.id"
+              (click)="deleteProduct(product)"
+            >
+              {{ deletingProductId() === product.id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li>No products are available.</li>
+      }
+    </ul>
+  }
+</section>

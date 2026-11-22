@@ -1,0 +1,58 @@
+<main class="dashboard-page">
+  <section class="dashboard-card" aria-labelledby="dashboard-title">
+    <p class="eyebrow">Your account</p>
+    <h1 id="dashboard-title">My profile</h1>
+
+    @if (profile.isLoading()) {
+      <p class="dashboard-status">Loading your profile...</p>
+    } @else if (profile.error()) {
+      <p class="dashboard-status" role="alert">{{ profileError() }}</p>
+    } @else if (user(); as account) {
+      <form class="profile-form" [formGroup]="form" (ngSubmit)="saveProfile()" novalidate>
+        <div class="profile-field">
+          <label for="profile-first-name">First name</label>
+          <input id="profile-first-name" formControlName="firstName" autocomplete="given-name" />
+          @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+            <p class="field-error">Enter a first name of 80 characters or fewer.</p>
+          }
+        </div>
+        <div class="profile-field">
+          <label for="profile-last-name">Last name</label>
+          <input id="profile-last-name" formControlName="lastName" autocomplete="family-name" />
+          @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+            <p class="field-error">Enter a last name of 80 characters or fewer.</p>
+          }
+        </div>
+        <div class="profile-field">
+          <label for="profile-email">Email</label>
+          <input id="profile-email" type="email" [value]="account.email ?? ''" readonly />
+        </div>
+        <div class="profile-field">
+          <label for="profile-phone">Phone number</label>
+          <input id="profile-phone" type="tel" formControlName="phoneNumber" autocomplete="tel" />
+        </div>
+        <div class="profile-field">
+          <label for="profile-address">Address</label>
+          <input id="profile-address" formControlName="address" autocomplete="street-address" />
+        </div>
+        <div class="profile-field">
+          <label for="profile-age">Age</label>
+          <input id="profile-age" type="number" formControlName="age" min="1" max="120" />
+          @if (form.controls.age.touched && form.controls.age.invalid) {
+            <p class="field-error">Enter an age from 1 to 120.</p>
+          }
+        </div>
+        <button class="profile-save" type="submit" [disabled]="isSaving()">
+          {{ isSaving() ? 'Saving…' : 'Save profile' }}
+        </button>
+        @if (errorMessage()) {
+          <p class="dashboard-status error-message" role="alert">{{ errorMessage() }}</p>
+        }
+        @if (saveMessage()) {
+          <p class="dashboard-status" role="status">{{ saveMessage() }}</p>
+        }
+      </form>
+    }
+  </section>
+  <app-product-management />
+</main>

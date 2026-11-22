@@ -1,0 +1,6 @@
+.auth-shell {
+  display: grid;
+  min-height: 65vh;
+  place-items: center;
+  padding: 48px 20px;
+}

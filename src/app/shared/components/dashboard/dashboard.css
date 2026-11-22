@@ -1,0 +1,137 @@
+.dashboard-page {
+  display: grid;
+  min-height: calc(100vh - 170px);
+  place-items: start center;
+  box-sizing: border-box;
+  padding: 56px 20px;
+}
+
+.dashboard-card {
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 36px var(--shadow);
+}
+
+.dashboard-card h1 {
+  margin: 0 0 24px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 500;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.profile-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.profile-field label {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+}
+
+.profile-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.profile-field input:focus-visible,
+.profile-save:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.profile-field input[readonly] {
+  color: var(--muted-text);
+}
+
+.field-error {
+  margin: 0;
+  color: #b54747;
+  font-size: 0.8rem;
+}
+
+.profile-save {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.profile-save:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.profile-form .dashboard-status {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.profile-form .error-message {
+  color: #b54747;
+}
+
+.dashboard-status {
+  overflow-wrap: anywhere;
+}
+
+.profile-field input {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-status {
+  color: var(--muted-text);
+  line-height: 1.5;
+}
+
+.dashboard-status[role='alert'] {
+  color: #b54747;
+}
+
+.dashboard-page > .dashboard-status {
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 16px;
+}
+
+@media (max-width: 540px) {
+  .dashboard-page {
+    padding: 36px 16px;
+  }
+
+  .dashboard-card {
+    padding: 26px 20px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form .dashboard-status {
+    grid-column: auto;
+  }
+}

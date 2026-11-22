@@ -1,0 +1,87 @@
+.home-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 48px 32px;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.hero-description {
+  max-width: 420px;
+  margin: 20px 0 28px;
+  color: var(--muted-text);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions a {
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-actions .primary-link {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.account-prompt {
+  margin: 18px 0 0;
+  color: var(--muted-text);
+}
+
+.account-prompt a {
+  color: var(--focus);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.hero-image {
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-actions a:focus-visible,
+.account-prompt a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 540px) {
+  .home-hero {
+    padding-right: 16px;
+    padding-left: 16px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+}

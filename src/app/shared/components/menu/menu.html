@@ -1,0 +1,136 @@
+<main class="menu-page">
+  <section class="menu-section" aria-labelledby="menu-title">
+    <div class="section-heading">
+      <p class="eyebrow">Made fresh for you</p>
+      <h1 id="menu-title">Our menu</h1>
+    </div>
+    @if (showCartLoginMessage()) {
+      <p class="cart-login-notice" role="status">
+        Please <a routerLink="/auth/login">log in</a> first to add items to your cart.
+      </p>
+    }
+    @if (cart.notice()) {
+      <p class="cart-login-notice" role="status">{{ cart.notice() }}</p>
+    }
+    @if (cart.error()) {
+      <p class="cart-login-notice" role="alert">{{ cart.error() }}</p>
+    }
+    <div class="menu-controls">
+      <details class="category-dropdown">
+        <summary>
+          Dishes
+          <svg
+            class="category-chevron"
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+          >
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </summary>
+        <div class="category-menu" role="group" aria-label="Filter dishes by category">
+          @for (category of categoryList(); track category.id) {
+            <button
+              type="button"
+              class="category-button"
+              [class.active]="selectedCategory() === category.id"
+              [attr.aria-pressed]="selectedCategory() === category.id"
+              (click)="selectCategory(category.id)"
+            >
+              {{ category.name }}
+            </button>
+          }
+        </div>
+      </details>
+      @if (categories.error()) {
+        <p class="status-message" role="alert">Unable to load categories.</p>
+      }
+
+      <div class="search-controls">
+        <button
+          type="button"
+          class="search-button"
+          [attr.aria-expanded]="isSearchOpen()"
+          aria-controls="dish-search"
+          (click)="toggleSearch()"
+        >
+          <svg
+            class="search-icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          {{ isSearchOpen() ? 'Close search' : 'Search' }}
+        </button>
+        @if (isSearchOpen()) {
+          <input
+            id="dish-search"
+            type="search"
+            placeholder="Search dishes..."
+            aria-label="Search dishes"
+            [value]="searchTerm()"
+            (input)="updateSearch($event)"
+          />
+        }
+      </div>
+    </div>
+
+    @if (dishes.isLoading()) {
+      <p class="status-message">We are loading the menu...</p>
+    } @else if (dishes.error()) {
+      <p class="status-message" role="alert">Unable to load the menu. Please try again later.</p>
+    } @else {
+      <div class="dish-grid">
+        @for (dish of filteredDishes(); track dish.id) {
+          <article class="dish-card">
+            @if (dish.image) {
+              <img [src]="imageUrl(dish.image)" [alt]="dish.name ?? 'Menu item'" />
+            }
+            <div class="dish-details">
+              <h2>{{ dish.name ?? 'Menu item' }}</h2>
+              <p class="dish-description">{{ dish.description ?? '' }}</p>
+              <p class="dish-price">{{ dish.price | currency: 'USD' }}</p>
+              <div class="dish-actions">
+                <div class="quantity-control" [attr.aria-label]="'Quantity for ' + dish.name">
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Decrease quantity of ' + dish.name"
+                    [disabled]="(quantities()[dish.id] ?? 1) <= 1"
+                    (click)="updateQuantity(dish.id, -1)"
+                  >
+                    -
+                  </button>
+                  <span aria-live="polite">{{ quantities()[dish.id] ?? 1 }}</span>
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Increase quantity of ' + dish.name"
+                    (click)="updateQuantity(dish.id, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+                <button
+                  class="add-to-cart-button"
+                  type="button"
+                  [disabled]="cart.isBusy()"
+                  (click)="addToCart(dish)"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <p class="status-message">No dishes found. Try another category or search.</p>
+        }
+      </div>
+    }
+  </section>
+</main>

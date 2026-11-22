@@ -1,0 +1,252 @@
+.menu-page {
+  max-width: 1280px;
+  min-height: calc(100vh - 170px);
+  margin: 0 auto;
+  padding: 48px 32px 24px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+}
+
+.cart-login-notice {
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--focus);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.cart-login-notice a {
+  color: var(--focus);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.cart-login-notice a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.menu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-dropdown {
+  position: relative;
+}
+
+.category-dropdown summary,
+.search-button {
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.category-dropdown summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.category-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-chevron {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+.category-dropdown[open] .category-chevron {
+  transform: rotate(180deg);
+}
+
+.category-menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  min-width: 190px;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.category-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.category-button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.category-dropdown summary:focus-visible,
+.category-button:focus-visible,
+.search-button:focus-visible,
+.search-controls input:focus-visible,
+.dish-details button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.search-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.search-controls input {
+  min-width: 190px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 32px 0;
+  gap: 20px;
+}
+
+.dish-card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.dish-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.dish-details {
+  padding: 16px;
+}
+
+.dish-details h2 {
+  margin: 0 0 8px;
+}
+
+.dish-description {
+  min-height: 3em;
+  color: var(--muted-text);
+}
+
+.dish-price {
+  font-weight: 700;
+}
+
+.dish-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-control button,
+.dish-details .add-to-cart-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.quantity-control button {
+  min-width: 40px;
+  padding: 8px 12px;
+  font-size: 1.1rem;
+}
+
+.quantity-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.status-message {
+  margin: 32px 0;
+}
+
+@media (max-width: 800px) {
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .menu-page {
+    min-height: calc(100vh - 150px);
+    padding: 32px 16px 24px;
+  }
+
+  .menu-controls {
+    align-items: stretch;
+  }
+
+  .search-controls {
+    width: 100%;
+  }
+
+  .search-controls input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dish-grid {
+    grid-template-columns: 1fr;
+    padding: 24px 0;
+  }
+}

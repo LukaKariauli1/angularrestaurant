@@ -1,0 +1,156 @@
+:host {
+  width: min(100%, 760px);
+  box-sizing: border-box;
+}
+
+.product-management {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.product-management h2,
+.product-management h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+.product-management form,
+.management-field {
+  display: grid;
+  gap: 8px;
+}
+
+.product-management form {
+  gap: 14px;
+}
+
+.management-field label,
+.vegetarian-field {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.management-field input,
+.management-field textarea,
+.management-field select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.vegetarian-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+
+.management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.management-actions button,
+.management-primary {
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.management-actions .management-primary,
+.management-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.management-actions button:disabled,
+.management-primary:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.management-field input:focus-visible,
+.management-field textarea:focus-visible,
+.management-field select:focus-visible,
+.management-actions button:focus-visible,
+.management-primary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.managed-products {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.managed-products li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.managed-product-details {
+  display: grid;
+  gap: 4px;
+}
+
+.managed-product-details span {
+  color: var(--muted-text);
+}
+
+.management-field select[aria-invalid='true'],
+.management-field input[aria-invalid='true'] {
+  border-color: #b54747;
+}
+
+.management-error {
+  margin: 0;
+  color: #b54747;
+}
+
+.management-message {
+  margin: 0;
+  color: var(--focus);
+}
+
+@media (max-width: 540px) {
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .managed-products li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,142 @@
+<header class="site-header" id="top">
+  <a class="brand" routerLink="/">StepRestaurant</a>
+  <div class="header-actions">
+    <nav aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Home</a
+      >
+      <a routerLink="/menu" routerLinkActive="active">Menu</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      @if (isSignedIn()) {
+        <div class="profile-menu">
+          <button
+            class="profile-menu-toggle"
+            type="button"
+            [attr.aria-expanded]="isProfileMenuOpen()"
+            aria-controls="profile-menu-options"
+            (click)="toggleProfileMenu()"
+          >
+            My profile
+          </button>
+          @if (isProfileMenuOpen()) {
+            <div class="profile-menu-options" id="profile-menu-options">
+              <a routerLink="/dashboard" (click)="toggleProfileMenu()">View dashboard</a>
+              <button type="button" (click)="logout()">Log out</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/auth/login" routerLinkActive="active">Sign in</a>
+      }
+    </nav>
+  </div>
+  <div class="header-tools">
+    <button
+      class="cart-toggle"
+      type="button"
+      [attr.aria-expanded]="isCartOpen()"
+      aria-controls="header-cart-panel"
+      (click)="toggleCart()"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+        <circle cx="10" cy="20" r="1"></circle>
+        <circle cx="18" cy="20" r="1"></circle>
+      </svg>
+      <span>Cart</span>
+      @if (cart.itemCount() > 0) {
+        <span class="cart-count" aria-label="items in cart">{{ cart.itemCount() }}</span>
+      }
+    </button>
+    <button
+      class="theme-toggle"
+      type="button"
+      [attr.aria-label]="isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.aria-pressed]="isDarkMode()"
+      (click)="toggleTheme()"
+    >
+      @if (isDarkMode()) {
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+          ></path>
+        </svg>
+        <span>Light mode</span>
+      } @else {
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+        </svg>
+        <span>Dark mode</span>
+      }
+    </button>
+    @if (isCartOpen()) {
+      <section class="cart-panel" id="header-cart-panel" aria-label="Shopping cart">
+        @if (isSignedIn()) {
+          @if (cart.isLoading()) {
+            <p>Loading your cart...</p>
+          } @else if (cart.items().length === 0) {
+            <p>Your cart is empty.</p>
+          } @else {
+            <h2>Your cart</h2>
+            <ul class="cart-items">
+              @for (item of cart.items(); track item.id) {
+                <li>
+                  <div class="cart-item-details">
+                    <span>{{ item.name ?? 'Menu item' }}</span>
+                    <span>{{ item.price | currency: 'USD' }} × {{ item.quantity }}</span>
+                  </div>
+                  <div class="cart-item-actions">
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Decrease quantity of ' + item.name"
+                      [disabled]="item.quantity <= 1 || cart.isBusy()"
+                      (click)="cart.updateQuantity(item.cartItemId, item.quantity - 1)"
+                    >
+                      −
+                    </button>
+                    <span>{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Increase quantity of ' + item.name"
+                      [disabled]="cart.isBusy()"
+                      (click)="cart.updateQuantity(item.cartItemId, item.quantity + 1)"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Remove ' + item.name + ' from cart'"
+                      [disabled]="cart.isBusy()"
+                      (click)="cart.remove(item.cartItemId)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              }
+            </ul>
+            <p class="cart-subtotal">Subtotal: {{ cart.subtotal() | currency: 'USD' }}</p>
+            <button
+              class="cart-toggle checkout-button"
+              type="button"
+              [disabled]="cart.isBusy()"
+              (click)="cart.checkout()"
+            >
+              {{ cart.isBusy() ? 'Processing...' : 'Checkout' }}
+            </button>
+          }
+          @if (cart.error()) {
+            <p class="cart-error" role="alert">{{ cart.error() }}</p>
+          }
+          @if (cart.notice()) {
+            <p class="cart-notice" role="status">{{ cart.notice() }}</p>
+          }
+        } @else {
+          <p>Please log in to access your cart.</p>
+          <a routerLink="/auth/login" (click)="toggleCart()">Log in</a>
+        }
+      </section>
+    }
+  </div>
+</header>

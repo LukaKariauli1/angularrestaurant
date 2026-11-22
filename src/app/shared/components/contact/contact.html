@@ -1,0 +1,101 @@
+<main class="contact-page">
+  <section class="contact-intro" aria-labelledby="contact-title">
+    <p class="eyebrow">StepRestaurant</p>
+    <h1 id="contact-title">We'd love to hear from you.</h1>
+    <p>Questions, reservations, or just want to say hello? Get in touch.</p>
+  </section>
+
+  <div class="contact-content">
+    <section class="contact-card" aria-label="Restaurant contact details">
+      <div class="contact-detail">
+        <h2>Restaurant</h2>
+        <p>StepRestaurant</p>
+      </div>
+      <div class="contact-detail">
+        <h2>Your contact</h2>
+        <p>Luka Kariauli</p>
+      </div>
+      <div class="contact-detail">
+        <h2>Phone</h2>
+        <a href="tel:+995555332979">+995 555 33 29 79</a>
+      </div>
+      <div class="contact-detail">
+        <h2>Email</h2>
+        <a href="mailto:lukakariauli0@gmail.com">lukakariauli0@gmail.com</a>
+      </div>
+    </section>
+
+    <section class="contact-form-section" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title">Send us a message</h2>
+      <p>Leave your details and we’ll get back to you.</p>
+
+      <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-field">
+          <label for="contact-name">Your name</label>
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+            aria-describedby="contact-name-error"
+          />
+          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+            <p class="field-error" id="contact-name-error">Enter your name.</p>
+          } @else if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
+            <p class="field-error" id="contact-name-error">Use 100 characters or fewer.</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email address</label>
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+            [class.invalid-email-format]="
+              form.controls.email.touched && form.controls.email.hasError('email')
+            "
+            aria-describedby="contact-email-error"
+          />
+          @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+            <p class="field-error" id="contact-email-error">Enter your email address.</p>
+          } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+            <p class="field-error" id="contact-email-error">Enter a valid email address.</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            formControlName="message"
+            rows="4"
+            [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"
+            aria-describedby="contact-message-error"
+          ></textarea>
+          @if (form.controls.message.touched && form.controls.message.hasError('required')) {
+            <p class="field-error" id="contact-message-error">Enter a message.</p>
+          } @else if (
+            form.controls.message.touched && form.controls.message.hasError('maxlength')
+          ) {
+            <p class="field-error" id="contact-message-error">Use 5,000 characters or fewer.</p>
+          }
+        </div>
+
+        <button class="contact-submit" type="submit">Send</button>
+      </form>
+
+      @if (emailLink()) {
+        <p class="contact-form-status" role="status">
+          Your email app will open with your message addressed to us. Select Send there to deliver
+          it.
+        </p>
+        <a class="email-action" [href]="emailLink()">Open email app</a>
+      }
+    </section>
+  </div>
+</main>
