@@ -1,8 +1,9 @@
 .menu-page {
-  max-width: 1280px;
+  width: min(100%, 1800px);
+  box-sizing: border-box;
   min-height: calc(100vh - 170px);
   margin: 0 auto;
-  padding: 48px 32px 24px;
+  padding: clamp(48px, 5vw, 88px) clamp(32px, 3vw, 64px) 24px;
 }
 
 .section-heading {
@@ -147,7 +148,7 @@
 
 .dish-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   padding: 32px 0;
   gap: 20px;
 }
@@ -218,12 +219,6 @@
 
 .status-message {
   margin: 32px 0;
-}
-
-@media (max-width: 800px) {
-  .dish-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 540px) {

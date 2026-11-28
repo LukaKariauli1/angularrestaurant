@@ -1,9 +1,9 @@
 .contact-page {
-  max-width: 1280px;
-  min-height: calc(100vh - 130px);
+  width: min(100%, 1800px);
   box-sizing: border-box;
+  min-height: calc(100vh - 130px);
   margin: 0 auto;
-  padding: 28px 32px;
+  padding: 28px clamp(32px, 3vw, 64px);
 }
 
 .contact-intro {

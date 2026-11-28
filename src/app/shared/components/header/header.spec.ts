@@ -130,6 +130,11 @@ describe('Header', () => {
     expect(fixture.nativeElement.querySelector('.cart-panel')?.textContent).toContain(
       'French Onion Soup',
     );
+    expect(
+      fixture.nativeElement
+        .querySelector('.cart-panel')
+        ?.parentElement?.classList.contains('site-header'),
+    ).toBe(true);
     expect(fixture.nativeElement.querySelector('.cart-subtotal')?.textContent).toContain('$29.00');
     expect(fixture.nativeElement.querySelector('.checkout-button')?.textContent).toContain(
       'Checkout',
