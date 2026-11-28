@@ -1,0 +1,11 @@
+# This branch contains the prebuilt Angular app (no source / package.json),
+# so there is nothing to compile — just publish the files as-is.
+[build]
+  command = "echo 'Prebuilt Angular output - no build step required'"
+  publish = "."
+
+# Single-page app fallback so deep links like /menu or /login load the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
